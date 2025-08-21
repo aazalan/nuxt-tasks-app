@@ -8,4 +8,9 @@
   </div>
 </template>
 
-<style scoped></style>
+<style>
+.button-container {
+  display: flex;
+  justify-content: end;
+}
+</style>
