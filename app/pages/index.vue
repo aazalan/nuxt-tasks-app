@@ -4,6 +4,10 @@ import type {Task} from "~~/types/entities";
 const { data: tasks, error, status } = await useFetch('/api/tasks', {
   lazy: true,
 });
+
+useHead({
+  title: 'Tasks',
+});
 </script>
 
 <template>

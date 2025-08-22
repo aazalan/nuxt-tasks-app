@@ -3,6 +3,12 @@ const route = useRoute();
 const { data: task, error, status } = await useFetch(`/api/tasks/${route.params.id}`, {
   lazy: true,
 });
+
+const title = computed(() => task.value?.title || '');
+
+useHead({
+  title,
+});
 </script>
 
 <template>

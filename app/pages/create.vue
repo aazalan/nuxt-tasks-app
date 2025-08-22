@@ -32,6 +32,10 @@ async function onSubmit() {
   }
   loading.value = false;
 }
+
+useHead({
+  title: 'Task Create',
+});
 </script>
 
 <template>
