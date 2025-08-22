@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type {Task} from "~~/types/entities";
+
 const { data: tasks, error, status } = await useFetch('/api/tasks', {
   lazy: true,
 });
@@ -17,16 +19,21 @@ const { data: tasks, error, status } = await useFetch('/api/tasks', {
   </article>
   <div v-else>
     <article
-        v-for="task in tasks"
+        v-for="task in (tasks as Task[])"
         :key="task.id"
     >
-      {{ task.title }}
+      <h4>
+        {{ task.title }}
+      </h4>
+      <div>
+        {{ task.description }}
+      </div>
       <div class="button-container">
         <NuxtLink
             role="button"
             :to="{ name: 'tasks-id', params: { id: task.id } }"
         >
-          Go to Task
+          View
         </NuxtLink>
       </div>
     </article>

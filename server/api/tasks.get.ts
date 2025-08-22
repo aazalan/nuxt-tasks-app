@@ -1,14 +1,12 @@
+import {supabase} from "~~/db/supabase";
+
 export default defineEventHandler(async (event) => {
-    return [
-      {
-          id: 1,
-          title: 'Learn Nuxt',
-          done: false,
-      },
-      {
-          id: 2,
-          title: 'Learn Vue',
-          done: false,
-      },
-  ];
+    const result = await  supabase
+        .from('tasks')
+        .select();
+
+    if (result.error) {
+        throw createError(result);
+    }
+    return result.data;
 });

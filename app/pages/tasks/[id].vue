@@ -18,7 +18,12 @@ const { data: task, error, status } = await useFetch(`/api/tasks/${route.params.
     {{ error.statusMessage }}
   </article>
   <article v-else>
-    {{ task.title }}
+    <h4>
+      {{ task.title }}
+    </h4>
+    <div>
+      {{ task.description }}
+    </div>
   </article>
 </template>
 
