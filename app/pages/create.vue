@@ -1,18 +1,13 @@
 <script setup lang="ts">
-const errorMessage = ref('');
-const loading = ref(false);
+import { useAsyncAction } from '@/composables/useAsyncAction';
+
+const { loading, errorMessage, doAction } = useAsyncAction();
+
 const taskName = ref('');
 const taskDescription = ref('');
 
 async function onSubmit() {
-  try {
-    if (!taskName.value.trim()) {
-      errorMessage.value = 'Task is required';
-      return;
-    }
-
-    loading.value = true;
-    errorMessage.value = '';
+  await doAction(async () => {
     const task = await $fetch('/api/tasks', {
       method: 'POST',
       body: {
@@ -27,10 +22,7 @@ async function onSubmit() {
         id: task.id,
       },
     });
-  } catch (e) {
-
-  }
-  loading.value = false;
+  });
 }
 
 useHead({
