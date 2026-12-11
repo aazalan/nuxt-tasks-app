@@ -1,75 +1,43 @@
-# Nuxt Minimal Starter
+# Менеджер задач на Nuxt
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Учебный проект на Nuxt 4 для работы с задачами. На главной странице отображается список задач. Каждую задачу можно открыть на отдельной странице, а новую — создать, указав название и описание.
 
-## Setup
+Приложение хранит задачи в Supabase и использует Supabase Auth для регистрации и входа по email и паролю. Pinia хранит состояние текущего пользователя, а за загрузку и создание задач отвечают серверные маршруты Nuxt.
 
-Make sure to install dependencies:
+## Локальный запуск
 
-```bash
-# npm
-npm install
+1. Установите зависимости.
 
-# pnpm
-pnpm install
+   ```bash
+   npm ci
+   ```
 
-# yarn
-yarn install
+2. Создайте файл `.env` в корне проекта. Укажите публичный ключ Supabase (`anon`) для проекта, чей URL задан в `db/supabase.ts`.
 
-# bun
-bun install
-```
+   ```dotenv
+   SUPABASE_KEY=your_supabase_anon_key
+   ```
 
-## Development Server
+   Для проверки понадобится включённый вход по email и таблица `tasks` с полями `id`, `title` и `description`. Текущая реализация использует публичный ключ для чтения и добавления задач через серверные маршруты, поэтому политики таблицы в тестовом проекте должны разрешать эти операции для роли `anon`.
 
-Start the development server on `http://localhost:3000`:
+3. Запустите приложение.
 
-```bash
-# npm
-npm run dev
+   ```bash
+   npm run dev
+   ```
 
-# pnpm
-pnpm dev
+   Откройте [http://localhost:3000](http://localhost:3000).
 
-# yarn
-yarn dev
+## Ручная проверка
 
-# bun
-bun run dev
-```
+1. Откройте `/register`, введите email и пароль и отправьте форму. Если в Supabase включено подтверждение email, подтвердите адрес по ссылке из письма.
+2. Откройте `/login`. Попробуйте войти с неверным паролем и проверьте, что форма показывает ошибку. Затем войдите с правильным паролем и откройте `/`. Формы сейчас перенаправляют на `/tasks`, а список задач находится на главной странице.
+3. Нажмите **Create Task**, заполните название и описание и сохраните задачу. Проверьте, что открылась страница новой задачи и на ней отображаются введённые данные.
+4. Вернитесь на главную страницу и обновите её. Убедитесь, что задача есть в списке и открывается по ссылке.
 
-## Production
-
-Build the application for production:
+Для проверки кода и сборки выполните:
 
 ```bash
-# npm
+npm run lint
 npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
 ```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
